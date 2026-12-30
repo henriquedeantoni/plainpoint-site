@@ -1,6 +1,6 @@
 import api from "../../api/api"
 
-export const authenticateSignUser
+export const authenticateSigninUser
     = (sendData, toast, reset, navigate, setLoader) => async (dispatch) =>{
         try {
             setLoader(true);

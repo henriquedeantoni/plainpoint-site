@@ -1,26 +1,20 @@
-import viteLogo from './assets/vite.svg'
+import React from 'react';
+import {BrowserRouter as Router, Routes, Route} from 'react-router-dom'
+import PrivateRoute from './components/PrivateRoute';
+import Login from './components/auth/Login'
 
 function App() {
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <React.Fragment>
+      <Router>
+        <Routes>
+          <Route path='/' element={<PrivateRoute publicPage />}>
+            <Route path='/login' element={ <Login />}/>
+          </Route>
+        </Routes>
+      </Router>
+    </React.Fragment>
   )
 }
 
